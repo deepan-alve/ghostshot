@@ -33,10 +33,11 @@ GhostShot v2 on extensions.gnome.org, and a product site at ghostshot.deepanalve
 - v2 is not tested on GNOME 45 to 49. The code avoids APIs that changed, but no shell of those versions ran it.
 
 ## Next
-1. Upload the fixed zip `dist/auto-capture@deepan.shell-extension.zip` to extensions.gnome.org and reply on /review/78518. Version 1 stays active until a v2 build passes review.
+1. Wait for review 79928 (version 2.0 (3), the timeout fix). Version 1 stays active until it passes.
 - 2026-12-12: JustPerfection rejected 2.0 on review 78518. The timeout at extension.js line 153 was not removed before a new one was made, or in disable.
-- 2026-12-13: fixed. Each GLib source has its own field (`_timeoutId`, `_clickId`, `_unlockId`). Each is removed before it is made again and in `disable()`. Headless test: 15 of 15 pass. The new zip is built but not uploaded.
-2. Optional: add `site/img/og.png` as the listing screenshot on extensions.gnome.org.
+- 2026-12-13: fixed. Each GLib source has its own field (`_timeoutId`, `_clickId`, `_unlockId`). Each is removed before it is made again and in `disable()`. Headless test: 15 of 15 pass. Deepan uploaded the zip as 2.0 (3), review /review/79928. Its extension.js matches commit 0257d45 (St.Clipboard at line 235). The fix reply is posted on 79928.
+- Shexli flags EGO-A-005 (direct St.Clipboard use) on 79928 for manual review. The description already explains the clipboard use.
+- 2026-12-13: the listing screenshot is option B (`docs/listing/option-b-card.png`), live on /extension/9786/. Option A and the headless capture tooling are kept in `docs/listing/` and `design/listing/`.
 3. Deepan mentioned earlier reviewer notes on 2026-11-16, then said to leave them. Nothing was found on the review pages.
 4. Ask Deepan before removing `screenshot-pro.zip`.
 - SEO (2026-11-16): robots.txt names this site's sitemap and https://www.deepanalve.dev/sitemap.xml, which lists every tool (cross-host sitemap). The page has SoftwareApplication JSON-LD and a "More tools" footer line linking the other tools. The portfolio shows the tools as P6 to P8.
