@@ -38,6 +38,7 @@ GhostShot v2 on extensions.gnome.org, and a product site at ghostshot.deepanalve
 - 2026-12-13: fixed. Each GLib source has its own field (`_timeoutId`, `_clickId`, `_unlockId`). Each is removed before it is made again and in `disable()`. Headless test: 15 of 15 pass. Deepan uploaded the zip as 2.0 (3), review /review/79928. Its extension.js matches commit 0257d45 (St.Clipboard at line 235). The fix reply is posted on 79928.
 - Shexli flags EGO-A-005 (direct St.Clipboard use) on 79928 for manual review. The description already explains the clipboard use.
 - 2026-12-13: the listing screenshot is option B (`docs/listing/option-b-card.png`), live on /extension/9786/. Option A and the headless capture tooling are kept in `docs/listing/` and `design/listing/`.
+- 2026-12-13: the site's social image is option B at 1200 x 630, `site/img/og-2.png`. Every meta tag, the JSON-LD and the sitemap point at it. The old `og.png` is still served. Pushing master auto-deploys the site. Evidence: the live og-2.png sha256 matches the repo file.
 3. Deepan mentioned earlier reviewer notes on 2026-11-16, then said to leave them. Nothing was found on the review pages.
 4. Ask Deepan before removing `screenshot-pro.zip`.
 - SEO (2026-11-16): robots.txt names this site's sitemap and https://www.deepanalve.dev/sitemap.xml, which lists every tool (cross-host sitemap). The page has SoftwareApplication JSON-LD and a "More tools" footer line linking the other tools. The portfolio shows the tools as P6 to P8.
