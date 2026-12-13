@@ -1,6 +1,6 @@
 # GhostShot
 
-![GhostShot: let go, it's taken](docs/hero.png)
+![GhostShot: drag, let go, copied. Hold R for the text, F for the file path](docs/listing/option-b-card.png)
 
 [![GNOME 45 to 50](https://img.shields.io/badge/GNOME-45%20to%2050-4A86CF?logo=gnome&logoColor=white)](https://extensions.gnome.org/extension/9786/instant-area-screenshot/)
 [![License GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue)](LICENSE)
