@@ -1,6 +1,6 @@
 # STATE
 
-Updated 2026-11-16.
+Updated 2026-12-13.
 
 ## Goal
 GhostShot v2 on extensions.gnome.org, and a product site at ghostshot.deepanalve.dev.
@@ -33,7 +33,9 @@ GhostShot v2 on extensions.gnome.org, and a product site at ghostshot.deepanalve
 - v2 is not tested on GNOME 45 to 49. The code avoids APIs that changed, but no shell of those versions ran it.
 
 ## Next
-1. Wait for the review of version 2.0 (uploaded 2026-11-16, review page /review/78518). Version 1 stays active until then.
+1. Upload the fixed zip `dist/auto-capture@deepan.shell-extension.zip` to extensions.gnome.org and reply on /review/78518. Version 1 stays active until a v2 build passes review.
+- 2026-12-12: JustPerfection rejected 2.0 on review 78518. The timeout at extension.js line 153 was not removed before a new one was made, or in disable.
+- 2026-12-13: fixed. Each GLib source has its own field (`_timeoutId`, `_clickId`, `_unlockId`). Each is removed before it is made again and in `disable()`. Headless test: 15 of 15 pass. The new zip is built but not uploaded.
 2. Optional: add `site/img/og.png` as the listing screenshot on extensions.gnome.org.
 3. Deepan mentioned earlier reviewer notes on 2026-11-16, then said to leave them. Nothing was found on the review pages.
 4. Ask Deepan before removing `screenshot-pro.zip`.

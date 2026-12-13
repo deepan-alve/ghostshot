@@ -28,7 +28,9 @@ export default class GhostShotExtension extends Extension {
         }
 
         this._ui = ui;
-        this._sources = new Set();
+        this._timeoutId = null;
+        this._clickId = null;
+        this._unlockId = null;
         this._capturing = false;
         this._held = {text: false, path: false};
 
@@ -103,9 +105,7 @@ export default class GhostShotExtension extends Extension {
     }
 
     disable() {
-        for (const id of this._sources ?? [])
-            GLib.source_remove(id);
-        this._sources?.clear();
+        this._removeSources();
 
         for (const id of this._signals ?? [])
             this._ui?.disconnect(id);
@@ -115,7 +115,6 @@ export default class GhostShotExtension extends Extension {
             this._ui?.disconnect(this._takenId);
             this._takenId = 0;
         }
-        this._timeoutId = 0;
 
         for (const [proto, name, original] of (this._patches ?? []).reverse())
             proto[name] = original;
@@ -148,17 +147,31 @@ export default class GhostShotExtension extends Extension {
         return names.includes(SCREENSHOT_ICON) || source.iconName === SCREENSHOT_ICON;
     }
 
-    _later(ms, fn) {
-        const id = ms
-            ? GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => this._run(id, fn))
-            : GLib.idle_add(GLib.PRIORITY_DEFAULT, () => this._run(id, fn));
-        this._sources.add(id);
-        return id;
+    _removeTimeout() {
+        if (this._timeoutId) {
+            GLib.Source.remove(this._timeoutId);
+            this._timeoutId = null;
+        }
     }
 
-    _cancel(id) {
-        if (id && this._sources.delete(id))
-            GLib.source_remove(id);
+    _removeClick() {
+        if (this._clickId) {
+            GLib.Source.remove(this._clickId);
+            this._clickId = null;
+        }
+    }
+
+    _removeUnlock() {
+        if (this._unlockId) {
+            GLib.Source.remove(this._unlockId);
+            this._unlockId = null;
+        }
+    }
+
+    _removeSources() {
+        this._removeTimeout();
+        this._removeClick();
+        this._removeUnlock();
     }
 
     _stopWaiting() {
@@ -166,14 +179,7 @@ export default class GhostShotExtension extends Extension {
             this._ui?.disconnect(this._takenId);
             this._takenId = 0;
         }
-        this._cancel(this._timeoutId);
-        this._timeoutId = 0;
-    }
-
-    _run(id, fn) {
-        this._sources.delete(id);
-        fn();
-        return GLib.SOURCE_REMOVE;
+        this._removeTimeout();
     }
 
     _capture() {
@@ -189,17 +195,28 @@ export default class GhostShotExtension extends Extension {
         this._takenId = ui.connect('screenshot-taken', (_ui, file) => {
             this._stopWaiting();
             this._deliver(mode, file);
-            this._later(0, () => (this._capturing = false));
-        });
-        this._timeoutId = this._later(CAPTURE_TIMEOUT_MS, () => {
-            this._timeoutId = 0;
-            this._stopWaiting();
-            this._capturing = false;
+            this._removeUnlock();
+            this._unlockId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+                this._unlockId = null;
+                this._capturing = false;
+                return GLib.SOURCE_REMOVE;
+            });
         });
 
-        this._later(0, () => {
+        this._removeTimeout();
+        this._timeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, CAPTURE_TIMEOUT_MS, () => {
+            this._timeoutId = null;
+            this._stopWaiting();
+            this._capturing = false;
+            return GLib.SOURCE_REMOVE;
+        });
+
+        this._removeClick();
+        this._clickId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            this._clickId = null;
             if (ui._captureButton?.visible)
                 ui._captureButton.emit('clicked', 0);
+            return GLib.SOURCE_REMOVE;
         });
     }
 
