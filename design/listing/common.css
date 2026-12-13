@@ -1,0 +1,9 @@
+@font-face{font-family:A;src:url(archivo.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:S;src:url(space-grotesk.woff2);font-weight:300 700}
+@font-face{font-family:M;src:url(jetbrains-mono.woff2)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden}
+body{position:relative;font-family:S;color:#1d1915}
+.key{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 10px;box-sizing:border-box;border-radius:10px;background:#fff;border:1.5px solid #d6cfc4;border-bottom-width:4px;font-family:A;font-weight:800;font-size:24px;color:#1d1915}
+.cur{position:absolute;width:34px;height:34px}
+.cur:before,.cur:after{content:"";position:absolute;background:#1d1915;box-shadow:0 0 0 1.5px #fff}
+.cur:before{left:16px;top:0;width:2px;height:34px}.cur:after{top:16px;left:0;height:2px;width:34px}
