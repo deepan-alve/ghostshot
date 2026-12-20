@@ -64,7 +64,7 @@
   <main>
     <section class="hero">
       <h1>Let go.<br>It's taken.</h1>
-      <p class="lede">A GNOME Shell extension. Drag over an area, release, and the shot is already on your clipboard. Try it on the camera.</p>
+      <p class="lede">A GNOME Shell extension. Drag over an area, release, and the screenshot is already on your clipboard. No Capture button. Try it on the camera.</p>
 
       <div class="cam" aria-label="GhostShot camera">
         <div class="cam-body">
@@ -145,6 +145,21 @@
       </div>
     </section>
 
+    <section class="faq" aria-labelledby="faq-h">
+      <div class="sheet sheet-4">
+        <p class="sheet-tag">Manual · page 3</p>
+        <h2 id="faq-h">Questions</h2>
+        <dl class="qa">
+          <dt>No Capture click?</dt><dd>Since GNOME 42 the screenshot tool waits for a click on Capture. GhostShot takes the shot when you release the drag.</dd>
+          <dt>Text from the screen?</dt><dd>Hold <kbd>R</kbd> as you release. Tesseract reads the area, and the text goes on your clipboard.</dd>
+          <dt>Wayland?</dt><dd>Yes. GhostShot runs inside GNOME Shell, so Wayland and X11 work the same.</dd>
+          <dt>Which distros?</dt><dd>Any with GNOME 45 to 50, such as Ubuntu 24.04 and later, and Fedora 39 and later.</dd>
+          <dt>Free?</dt><dd>Yes. GPL-3.0, source on <a href="https://github.com/deepan-alve/ghostshot">GitHub</a>.</dd>
+          <dt>How it works?</dt><dd><a href="https://blog.deepanalve.dev/gnome-screenshot-to-clipboard-in-one-drag/">Read the build log</a>.</dd>
+        </dl>
+      </div>
+    </section>
+
     <section class="support" aria-labelledby="support-h">
       <div class="sheet sheet-3">
         <div class="support-copy">
@@ -160,7 +175,7 @@
 
   <footer class="foot">
     <p>Made by <a href="https://deepanalve.dev">Deepan Alve</a> · GPL-3.0</p>
-    <p><a href="https://guestbook.deepanalve.dev/sign?product=ghostshot">Buy me a sticker</a> · <a href="https://github.com/deepan-alve/ghostshot">Source on GitHub</a></p>
+    <p><a href="https://guestbook.deepanalve.dev/sign?product=ghostshot">Buy me a sticker</a> · <a href="https://github.com/deepan-alve/ghostshot">Source on GitHub</a> · <a href="https://blog.deepanalve.dev/gnome-screenshot-to-clipboard-in-one-drag/">How I built it</a></p>
     <p>More tools: <a href="https://postsound.deepanalve.dev/">Postsound</a> · <a href="https://write.deepanalve.dev/">Handwriting</a></p>
   </footer>
 
